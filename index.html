@@ -544,6 +544,8 @@
         <summary class="btn primary">Share your story</summary>
         <form name="recipient-stories" method="post" action="/story-thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="recipient-stories">
+          <input type="hidden" name="reference">
+          <p role="status" id="story-result"></p>
           <label hidden>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label>
           <p>Sharing is voluntary and never affects selection. We review every story before publication. For a private note, <a href="#contact">contact us</a>.</p>
           <label>Email (kept private for follow-up)<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
@@ -559,7 +561,8 @@
           </fieldset>
           <label class="agree"><input type="checkbox" required name="story-consent" value="website-v1">I give The Final Salute Project permission to publish my story, chosen credit and any branch provided on this website.</label>
           <label class="agree" hidden id="photo-consent"><input type="checkbox" name="photo-consent" value="website-v1">I authorize publication of these photos on this website and have permission from everyone pictured or identified, including by engraving.</label>
-          <button class="btn primary" type="submit">Send for review</button>
+          <button class="btn primary" type="submit" disabled>Send for review</button>
+          <noscript>Enable JavaScript to submit photos and stories.</noscript>
         </form>
       </details>
     </div>
