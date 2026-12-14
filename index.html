@@ -86,7 +86,8 @@
 
   gtag('config', 'G-RH1GSKXMKV');
 </script>
-<style>#contact-form{max-width:640px;margin:24px auto;text-align:left}#contact-form .contact-fields{display:grid;gap:15px}#contact-form label{display:grid;gap:6px;font-weight:600}#contact-form input:not([type=hidden]),#contact-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #a6a6a6;border-radius:6px;background:#fff;color:#17202a}#contact-form textarea{resize:vertical}#contact-form :focus-visible{outline:2px solid #2874a6;outline-offset:3px}#contact-form button:disabled{opacity:.65}</style></head>
+<style>#contact-form{max-width:640px;margin:24px auto;text-align:left}#contact-form .contact-fields{display:grid;gap:15px}#contact-form label{display:grid;gap:6px;font-weight:600}#contact-form input:not([type=hidden]),#contact-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #a6a6a6;border-radius:6px;background:#fff;color:#17202a}#contact-form textarea{resize:vertical}#contact-form :focus-visible{outline:2px solid #2874a6;outline-offset:3px}#contact-form button:disabled{opacity:.65}</style>  <link rel="stylesheet" href="/stories.css">
+</head>
 
 <body>
   <header class="site-header">
@@ -102,6 +103,7 @@
   <a href="#our-story">Our Story</a>
   <a href="#how-it-works">How It Works</a>
   <a href="#nominate" class="nav-cta">Nominate a Veteran</a>
+  <a href="#stories">Stories</a>
   <a href="#contact">Contact</a>
 </nav>
 
@@ -529,6 +531,42 @@
     </div>
   </div>
 </section>
+<section class="section" id="stories" aria-labelledby="stories-title">
+  <div class="container">
+    <h2 id="stories-title">The Stories Behind the Salute</h2>
+    <div id="published-stories"></div>
+    <div class="invitation">
+      <div>
+        <strong>From veterans and their families</strong>
+        <p>What was the first thing you put in your crate? Maybe it was a patch, a letter, or a photograph. We'd love to hear what it means to you.</p>
+      </div>
+      <details id="share-story">
+        <summary class="btn primary">Share your story</summary>
+        <form name="recipient-stories" method="post" action="/story-thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="recipient-stories">
+          <label hidden>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          <p>Sharing is voluntary and never affects selection. We review every story before publication. For a private note, <a href="#contact">contact us</a>.</p>
+          <label>Email (kept private for follow-up)<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+          <label>Public credit<select name="credit"><option>Anonymous</option><option>First name and last initial</option></select></label>
+          <label hidden id="byline">First name and last initial<input name="byline" maxlength="40" disabled></label>
+          <label>Service branch (optional, shown publicly)<input name="branch" maxlength="50"></label>
+          <label>Your story<textarea name="story" rows="6" required maxlength="2500"></textarea></label>
+          <p>Leave out contact details, full names and sensitive service information. For anonymity, check your story and photos for identifying details, including engravings.</p>
+          <fieldset><legend>Up to two photos (optional)</legend>
+            <p>JPG, PNG, WebP or HEIC · 3.5 MB each. Only share photos you have permission to publish.</p>
+            <label>Photo 1<input type="file" name="photo1" accept="image/jpeg,image/png,image/webp,.heic,.heif"></label>
+            <label>Photo 2<input type="file" name="photo2" accept="image/jpeg,image/png,image/webp,.heic,.heif"></label>
+          </fieldset>
+          <label class="agree"><input type="checkbox" required name="story-consent" value="website-v1">I give The Final Salute Project permission to publish my story, chosen credit and any branch provided on this website.</label>
+          <label class="agree" hidden id="photo-consent"><input type="checkbox" name="photo-consent" value="website-v1">I authorize publication of these photos on this website and have permission from everyone pictured or identified, including by engraving.</label>
+          <button class="btn primary" type="submit">Send for review</button>
+        </form>
+      </details>
+    </div>
+  </div>
+</section>
+<script src="/stories.js" defer></script>
+
 
 
     <!-- CONTACT -->
