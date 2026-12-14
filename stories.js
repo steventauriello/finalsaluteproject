@@ -80,6 +80,20 @@
   });
   submit.disabled = false;
 
+  const viewer = document.createElement('dialog');
+  viewer.className = 'story-viewer';
+  viewer.setAttribute('aria-label', 'Story photo');
+  const closePhoto = document.createElement('button');
+  closePhoto.type = 'button';
+  closePhoto.textContent = 'Close ×';
+  closePhoto.onclick = () => viewer.close();
+  const fullPhoto = new Image();
+  viewer.append(closePhoto, fullPhoto);
+  viewer.onclick = event => {
+    if (event.target === viewer) viewer.close();
+  };
+  document.body.append(viewer);
+
   async function loadStories(){
     const result = await fetch('/.netlify/functions/story-gallery',{cache:'no-store'});
     if(!result.ok) return;
@@ -98,7 +112,17 @@
           image.loading = 'lazy';
           image.alt = photo.alt;
           image.src = photo.src;
-          images.append(image);
+          const thumbnail = document.createElement('button');
+          thumbnail.type = 'button';
+          thumbnail.setAttribute('aria-label', 'Enlarge ' + photo.alt);
+          thumbnail.setAttribute('aria-haspopup', 'dialog');
+          thumbnail.onclick = () => {
+            fullPhoto.src = photo.src;
+            fullPhoto.alt = photo.alt;
+            viewer.showModal();
+          };
+          thumbnail.append(image);
+          images.append(thumbnail);
         }
         card.append(images);
       }

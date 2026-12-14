@@ -23,3 +23,17 @@
 #stories figure {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;margin-top:1.2rem}
 #stories figure img {width:100%;max-height:430px;object-fit:contain;border-radius:8px}
 #stories [hidden] {display:none !important}
+
+/* Keep full-size photos on the private moderation page. */
+#published-stories article {text-align:left;padding:clamp(1rem,3vw,1.5rem);margin:1rem auto}
+#published-stories article p {margin:0 0 .5rem;font-size:1.1rem;line-height:1.55}
+#published-stories article footer {font-size:.9rem;color:#e7ca93}
+#published-stories figure {display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+#published-stories figure button {width:80px;height:80px;padding:0;border:0;border-radius:8px;background:#070c13;cursor:zoom-in}
+#published-stories figure img {display:block;height:100%;object-fit:cover}
+#published-stories figure button:hover {outline:2px solid #e7ca93}
+.story-viewer {margin:auto;padding:0;border:0;background:transparent}
+.story-viewer::backdrop {background:rgba(0,0,0,.9)}
+.story-viewer img {display:block;max-width:92vw;max-height:80vh;max-height:80dvh;margin:auto}
+.story-viewer button {display:block;margin:4px 4px 10px auto;min-height:44px;padding:0 18px;border:0;border-radius:24px;background:#e7ca93;color:#101822;cursor:pointer;font:600 1rem system-ui}
+html:has(.story-viewer[open]) {overflow:hidden}
