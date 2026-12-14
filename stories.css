@@ -1,0 +1,21 @@
+#stories {scroll-margin-top:165px}
+#stories .container {max-width:820px}
+#stories .invitation,#stories article {margin:1.3rem auto;padding:clamp(1rem,4vw,2.4rem);background:#0e1520;border:1px solid #293444;border-radius:16px;overflow-wrap:anywhere}
+#stories strong {color:#fca5a5;text-transform:uppercase;font-size:.8rem;letter-spacing:.1em}
+#stories p {margin:.6rem 0 1rem;color:#d7dfeb}
+#stories summary {display:inline-block;cursor:pointer}
+#stories summary::-webkit-details-marker {display:none}
+#stories details[open] summary::after {content:"  −"}
+#stories form {display:grid;gap:1rem;margin-top:1rem;text-align:left}
+#stories form p {font-size:.92rem;margin:0}
+#stories a {color:#fecaca}
+#stories :is(input:not([type=checkbox]),textarea,select) {display:block;font:inherit;color:white;background:#070c13;border:1px solid #64748b;border-radius:8px;width:100%;margin-top:.35rem;padding:.7rem}
+#stories :is(fieldset,label,form) {min-width:0}
+#stories fieldset {padding:1rem;border:1px solid #526176;border-radius:10px}
+#stories fieldset label {display:block;margin-top:.8rem}
+#stories .agree:not([hidden]) {display:flex;gap:.75rem;align-items:flex-start}
+#stories [type=checkbox] {width:20px;height:20px;flex:none;margin-top:3px}
+#stories :focus-visible {outline:3px solid #fcd988;outline-offset:3px}
+#stories article p {white-space:pre-line;font:1.25rem/1.65 Georgia,serif}
+#stories figure {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;margin-top:1.2rem}
+#stories figure img {width:100%;max-height:430px;object-fit:contain;border-radius:8px}
